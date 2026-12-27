@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نَقلِتي | منصة إدارة خدمات نقل الأثاث</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            brand: '#2563eb',
+            accent: '#f59e0b',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Range slider styling */
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+
+    /* Tab fade-in animation */
+    .tab-panel {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== Top Designer Attribution Ribbon ==================== -->
+  <div class="bg-gradient-to-l from-blue-900 via-brand to-blue-800 text-white text-[11px] sm:text-xs py-1.5 px-4 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2">
+      <div class="flex items-center gap-2 font-bold">
+        <span class="w-5 h-5 rounded-full bg-accent text-navy inline-flex items-center justify-center text-[10px]">
+          <i class="fa-solid fa-code"></i>
+        </span>
+        <span>تصميم وتطوير: <span class="text-accent">محمد خالد عبدالعليم</span> - مشروع تخرج</span>
+      </div>
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-blue-100 font-semibold">
+        <i class="fa-solid fa-graduation-cap text-accent"></i>
+        منصة نَقلِتي لإدارة خدمات نقل الأثاث
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== Top Navigation Bar ==================== -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand Logo -->
+        <button onclick="switchTab('customer')" class="flex items-center gap-3 text-right focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-blue-400 flex items-center justify-center shadow-md">
+            <i class="fa-solid fa-truck-fast text-white text-lg"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold leading-tight tracking-tight">نَقلِتي <span class="text-accent text-xs font-semibold align-top mr-1">Naqlti</span></h1>
+            <p class="text-[11px] text-slate-300 leading-none">منصة ذكية لإدارة نقل الأثاث</p>
+          </div>
+        </button>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="التنقل الرئيسي">
+          <button data-tab="customer" onclick="switchTab('customer')"
+            class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-brand text-white shadow">
+            <i class="fa-solid fa-calculator"></i>
+            <span>الرئيسية والحاسبة</span>
+          </button>
+          <button data-tab="tracking" onclick="switchTab('tracking')"
+            class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-slate-800">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>تتبع الطلب</span>
+          </button>
+          <button data-tab="admin" onclick="switchTab('admin')"
+            class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-slate-800">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>لوحة الإدارة</span>
+          </button>
+          <button data-tab="driver" onclick="switchTab('driver')"
+            class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-slate-800">
+            <i class="fa-solid fa-helmet-safety"></i>
+            <span>واجهة السائق</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Content Container ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: Customer View & Calculator ==================== -->
+    <section id="tab-customer" class="tab-panel space-y-8">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-navy via-slate-900 to-blue-950 text-white p-6 sm:p-10 shadow-xl">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-accent text-xs font-bold">
+                <i class="fa-solid fa-sparkles"></i>
+                تسعير شفاف · جدولة ذكية · توثيق بالصور
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-navy text-xs font-extrabold shadow-sm">
+                <i class="fa-solid fa-user-graduate"></i>
+                تصميم وتطوير: محمد خالد عبدالعليم - مشروع تخرج
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold leading-snug">
+              انقل أثاث بيتك بسهولة وأمان<br />
+              <span class="text-blue-400">مع تسعير فوري وتتبع مباشر</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+              منصة <strong>نَقلِتي</strong> تربط العملاء بشركات النقل والأسطول المجهّز بونش هيدروليكي وفنيين متخصصين، مع حساب السعر بدقة قبل الحجز وتوثيق حالة العفش قبل وبعد النقل لضمان حقك الكامل.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="#calculator-section" class="px-5 py-3 rounded-xl bg-accent hover:bg-amber-400 text-navy font-bold text-sm shadow-lg transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-bolt"></i>
+                احسب تكلفة النقل الآن
+              </a>
+              <button onclick="switchTab('tracking')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                تتبع طلب حالي
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Feature Cards -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+            <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-4">
+              <i class="fa-solid fa-scale-balanced text-accent text-2xl mb-2"></i>
+              <h3 class="font-bold text-sm">تسعير شفاف</h3>
+              <p class="text-xs text-slate-300 mt-1">تفصيل كامل للسعر بدون أي مصاريف مخفية.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-4">
+              <i class="fa-solid fa-elevator text-blue-300 text-2xl mb-2"></i>
+              <h3 class="font-bold text-sm">ونش هيدروليكي</h3>
+              <p class="text-xs text-slate-300 mt-1">رفع وتنزيل آمن للأدوار المرتفعة والشوارع الضيقة.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-4">
+              <i class="fa-solid fa-route text-emerald-300 text-2xl mb-2"></i>
+              <h3 class="font-bold text-sm">تتبع مباشر</h3>
+              <p class="text-xs text-slate-300 mt-1">اعرف حالة طلبك في كل مرحلة لحظة بلحظة.</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-4">
+              <i class="fa-solid fa-screwdriver-wrench text-amber-300 text-2xl mb-2"></i>
+              <h3 class="font-bold text-sm">فك وتركيب وتغليف</h3>
+              <p class="text-xs text-slate-300 mt-1">نجارون وفنيو تكييف وتغليف خامات أصلية.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Decorative circles -->
+        <div class="pointer-events-none absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-brand/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -right-10 -top-10 w-56 h-56 rounded-full bg-accent/15 blur-3xl"></div>
+      </div>
+
+      <!-- Calculator + Quick Booking Grid -->
+      <div id="calculator-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left (in RTL: Right) - Smart Calculator -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+          <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-xl font-extrabold text-navy flex items-center gap-2">
+                <i class="fa-solid fa-calculator text-brand"></i>
+                حاسبة التسعير الفورية
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">غيّر الخيارات بالأسفل وسيتم تحديث السعر التقديري فوراً حسب قواعد التسعير.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-brand text-xs font-bold">
+              الأسعار بالجنيه المصري (ج.م)
+            </span>
+          </div>
+
+          <!-- Rooms selector -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-slate-700">عدد الغرف التقريبي</label>
+              <span id="calc-rooms-label" class="text-sm font-extrabold text-brand bg-blue-50 px-3 py-0.5 rounded-full">3 غرف</span>
+            </div>
+            <div class="grid grid-cols-6 gap-2" id="rooms-selector">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Pickup & Dropoff Floors + Elevators -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Pickup -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3">
+              <h4 class="font-bold text-sm text-navy flex items-center gap-2">
+                <i class="fa-solid fa-box-open text-brand"></i>
+                عنوان الاستلام
+              </h4>
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-pickup-floor" class="text-xs font-semibold text-slate-600">رقم الدور:</label>
+                <input id="calc-pickup-floor" type="number" min="0" max="20" value="3"
+                  class="w-20 px-3 py-1.5 rounded-xl border border-slate-300 text-center font-bold text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+              </div>
+              <label class="flex items-center justify-between cursor-pointer pt-1">
+                <span class="text-xs font-semibold text-slate-600">هل يوجد أسانسير؟</span>
+                <select id="calc-pickup-lift" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-brand focus:outline-none">
+                  <option value="no">لا يوجد</option>
+                  <option value="yes">نعم يوجد</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Dropoff -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3">
+              <h4 class="font-bold text-sm text-navy flex items-center gap-2">
+                <i class="fa-solid fa-house-chimney text-emerald-600"></i>
+                عنوان التسليم
+              </h4>
+              <div class="flex items-center justify-between gap-2">
+                <label for="calc-dropoff-floor" class="text-xs font-semibold text-slate-600">رقم الدور:</label>
+                <input id="calc-dropoff-floor" type="number" min="0" max="20" value="4"
+                  class="w-20 px-3 py-1.5 rounded-xl border border-slate-300 text-center font-bold text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+              </div>
+              <label class="flex items-center justify-between cursor-pointer pt-1">
+                <span class="text-xs font-semibold text-slate-600">هل يوجد أسانسير؟</span>
+                <select id="calc-dropoff-lift" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-brand focus:outline-none">
+                  <option value="no">لا يوجد</option>
+                  <option value="yes">نعم يوجد</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Distance Slider -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="calc-distance" class="text-sm font-bold text-slate-700">المسافة التقريبية بين العنوانين</label>
+              <span id="calc-distance-label" class="text-sm font-extrabold text-navy bg-slate-100 px-3 py-0.5 rounded-full">15 كم</span>
+            </div>
+            <input id="calc-distance" type="range" min="1" max="250" value="15" class="w-full h-2 rounded-lg cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 font-semibold">
+              <span>1 كم (نفس الحي)</span>
+              <span>50 كم</span>
+              <span>125 كم</span>
+              <span>250 كم (بين المحافظات)</span>
+            </div>
+          </div>
+
+          <!-- Additional Services -->
+          <div class="space-y-3">
+            <label class="text-sm font-bold text-slate-700 block">الخدمات الإضافية</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer border border-slate-200 rounded-2xl p-3.5 flex items-start gap-3 hover:border-brand transition bg-white">
+                <input id="calc-winch" type="checkbox" class="mt-1 w-4 h-4 accent-brand rounded" />
+                <div>
+                  <span class="block text-sm font-bold text-navy">ونش هيدروليكي</span>
+                  <span id="label-winch-fee" class="text-xs text-slate-500">+900 ج.م</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border border-slate-200 rounded-2xl p-3.5 flex items-start gap-3 hover:border-brand transition bg-white">
+                <input id="calc-packing" type="checkbox" checked class="mt-1 w-4 h-4 accent-brand rounded" />
+                <div>
+                  <span class="block text-sm font-bold text-navy">تغليف كامل للعفش</span>
+                  <span id="label-packing-fee" class="text-xs text-slate-500">+500 ج.م</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border border-slate-200 rounded-2xl p-3.5 flex items-start gap-3 hover:border-brand transition bg-white">
+                <input id="calc-assembly" type="checkbox" class="mt-1 w-4 h-4 accent-brand rounded" />
+                <div>
+                  <span class="block text-sm font-bold text-navy">فك وتركيب</span>
+                  <span id="label-assembly-fee" class="text-xs text-slate-500">+650 ج.م</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (in RTL: Left) - Price Breakdown + Booking Form -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Price Breakdown Card -->
+          <div class="bg-navy text-white rounded-3xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+              <h3 class="font-bold text-base flex items-center gap-2">
+                <i class="fa-solid fa-receipt text-accent"></i>
+                تفصيل السعر التقديري
+              </h3>
+              <span class="text-[11px] bg-slate-800 px-2.5 py-1 rounded-full text-slate-300">تحديث لحظي</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between text-slate-300">
+                <span>السعر الأساسي (يشمل عدد الغرف)</span>
+                <span id="bd-base" class="font-bold text-white">0 ج.م</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>تكلفة المسافة</span>
+                <span id="bd-distance" class="font-bold text-white">0 ج.م</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>تكلفة الأدوار (بدون أسانسير)</span>
+                <span id="bd-floors" class="font-bold text-white">0 ج.م</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>الخدمات الإضافية</span>
+                <span id="bd-addons" class="font-bold text-white">0 ج.م</span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-700 pt-4 flex items-center justify-between">
+              <span class="text-slate-200 font-bold">الإجمالي التقديري</span>
+              <div class="text-left">
+                <span id="bd-total" class="text-3xl font-extrabold text-accent">0</span>
+                <span class="text-sm text-slate-300 mr-1">ج.م</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Booking Form -->
+          <form id="booking-form" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+            <h3 class="text-lg font-extrabold text-navy flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check text-brand"></i>
+              تأكيد الحجز بهذا السعر
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">اسم العميل *</label>
+                <input id="bk-name" type="text" required placeholder="مثال: أحمد محمود"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">رقم الهاتف *</label>
+                <input id="bk-phone" type="tel" required placeholder="010xxxxxxxx"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">عنوان الاستلام بالتفصيل *</label>
+              <input id="bk-pickup" type="text" required placeholder="مثال: بورسعيد - حي الزهور - شارع 23 يوليو"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">عنوان التسليم بالتفصيل *</label>
+              <input id="bk-dropoff" type="text" required placeholder="مثال: بورسعيد - بورفؤاد - مساكن الجامعة"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ ووقت النقل *</label>
+                <input id="bk-date" type="datetime-local" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظات إضافية</label>
+                <input id="bk-notes" type="text" placeholder="وجود زجاج قابل للكسر..."
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand focus:outline-none" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3 rounded-xl bg-brand hover:bg-blue-700 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-circle"></i>
+              تأكيد الحجز وإنشاء رقم تتبع
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: Order Tracking ==================== -->
+    <section id="tab-tracking" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <h2 class="text-2xl font-extrabold text-navy">تتبع حالة طلب النقل</h2>
+          <p class="text-sm text-slate-500">أدخل رقم الطلب (مثل <span class="font-bold text-brand">NQ-1001</span>) أو اختر من الطلبات التجريبية السريعة بالأسفل.</p>
+        </div>
+
+        <form id="tracking-search-form" class="max-w-xl mx-auto flex gap-2">
+          <input id="tracking-input" type="text" placeholder="أدخل رقم الطلب مثلاً NQ-1002"
+            class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-brand focus:outline-none uppercase" />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-navy hover:bg-slate-800 text-white font-bold text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            بحث
+          </button>
+        </form>
+
+        <!-- Quick Demo Order Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2" id="quick-track-pills">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tracking Result Area -->
+      <div id="tracking-result" class="space-y-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: Admin Dashboard ==================== -->
+    <section id="tab-admin" class="tab-panel hidden space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-slate-500">إجمالي الطلبات</p>
+            <h3 id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">0</h3>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-brand flex items-center justify-center text-xl">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-slate-500">الطلبات النشطة</p>
+            <h3 id="kpi-active" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</h3>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-accent flex items-center justify-center text-xl">
+            <i class="fa-solid fa-truck-moving"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-slate-500">الطلبات المكتملة</p>
+            <h3 id="kpi-delivered" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</h3>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-slate-500">الإيرادات المتوقعة</p>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-navy mt-1"><span id="kpi-revenue">0</span> <span class="text-xs text-slate-400">ج.م</span></h3>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy flex items-center justify-center text-xl">
+            <i class="fa-solid fa-coins"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Management Table -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-navy">إدارة الطلبات وتعيين الشاحنات</h2>
+            <p class="text-xs text-slate-500">يمكنك تغيير حالة أي طلب أو تعيين شاحنة وسائق من القائمة المتاحة.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="admin-status-filter" class="text-xs font-bold text-slate-600">تصفية:</label>
+            <select id="admin-status-filter" onchange="renderAdmin()"
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-brand focus:outline-none">
+              <option value="ALL">جميع الحالات</option>
+              <option value="Pending">قيد المراجعة</option>
+              <option value="Assigned">تم تعيين شاحنة</option>
+              <option value="Packing">جاري التغليف</option>
+              <option value="On the Way">في الطريق</option>
+              <option value="Delivered">تم التسليم</option>
+            </select>
+            <button onclick="resetDemoData()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="إعادة ضبط البيانات التجريبية">
+              <i class="fa-solid fa-rotate-right ml-1"></i>
+              إعادة البيانات
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-bold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3">رقم الطلب</th>
+                <th class="px-4 py-3">العميل</th>
+                <th class="px-4 py-3">المسار</th>
+                <th class="px-4 py-3">السعر</th>
+                <th class="px-4 py-3">الشاحنة / السائق</th>
+                <th class="px-4 py-3">الحالة</th>
+                <th class="px-4 py-3 text-center">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Grid: Fleet Management + Pricing Rules -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Fleet -->
+        <div class="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+          <h3 class="text-lg font-extrabold text-navy flex items-center gap-2">
+            <i class="fa-solid fa-truck text-brand"></i>
+            إدارة الأسطول والشاحنات
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="admin-fleet-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Pricing Rules Editor -->
+        <div class="lg:col-span-5 bg-white rounded-3xl shadow-sm border border-slate-200 p-6 space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-navy flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-accent"></i>
+              قواعد التسعير الأساسية
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">أي تعديل هنا يؤثر فوراً على حاسبة العميل!</p>
+          </div>
+
+          <form id="pricing-rules-form" class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <label class="text-xs font-bold text-slate-700">السعر الأساسي (ج.م):</label>
+              <input id="rule-base" type="number" min="100" step="50" class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold text-center" />
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <label class="text-xs font-bold text-slate-700">سعر الغرفة الإضافية (ج.م):</label>
+              <input id="rule-room" type="number" min="50" step="50" class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold text-center" />
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <label class="text-xs font-bold text-slate-700">سعر الكيلومتر (ج.م):</label>
+              <input id="rule-km" type="number" min="1" step="1" class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold text-center" />
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <label class="text-xs font-bold text-slate-700">سعر الدور بدون أسانسير (ج.م):</label>
+              <input id="rule-floor" type="number" min="10" step="10" class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold text-center" />
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <label class="text-xs font-bold text-slate-700">رسوم الونش الهيدروليكي (ج.م):</label>
+              <input id="rule-winch" type="number" min="100" step="50" class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-bold text-center" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-white font-bold text-sm transition">
+              حفظ وتطبيق القواعد الجديدة
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: Driver / Crew View ==================== -->
+    <section id="tab-driver" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-l from-navy to-slate-800 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-md">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-accent text-navy flex items-center justify-center text-2xl shadow">
+            <i class="fa-solid fa-id-card-clip"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold">واجهة السائق وفريق العمل</h2>
+            <p class="text-xs sm:text-sm text-slate-300">المهام المسندة اليوم — أي تحديث للحالة يظهر فوراً في لوحة الإدارة وصفحة تتبع العميل.</p>
+          </div>
+        </div>
+        <div class="bg-white/10 px-4 py-2 rounded-2xl text-xs font-bold border border-white/15">
+          إجمالي المهام المعروضة: <span id="driver-tasks-count" class="text-accent text-sm mr-1">0</span>
+        </div>
+      </div>
+
+      <div id="driver-tasks-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 منصة <strong>نَقلِتي (Naqlti)</strong> — <span class="text-navy font-bold">تصميم وتطوير: محمد خالد عبدالعليم - مشروع تخرج</span>.</p>
+      <p>البيانات محفوظة محلياً داخل المتصفح (<code class="bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code>) لسهولة العرض والتجربة.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== Toast Notification ==================== -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ==================== Application Logic ==================== -->
+  <script>
+    // ---------- Constants & Status Definitions ----------
+    const STORAGE_KEY = 'naqlti_app_state_v1';
+
+    const STATUS_STEPS = [
+      { key: 'Pending', label: 'قيد المراجعة', icon: 'fa-clock', badge: 'bg-slate-100 text-slate-700' },
+      { key: 'Assigned', label: 'تم تعيين شاحنة', icon: 'fa-truck-arrow-right', badge: 'bg-blue-100 text-blue-700' },
+      { key: 'Packing', label: 'جاري التغليف', icon: 'fa-box-open', badge: 'bg-amber-100 text-amber-800' },
+      { key: 'On the Way', label: 'في الطريق', icon: 'fa-route', badge: 'bg-indigo-100 text-indigo-700' },
+      { key: 'Delivered', label: 'تم التسليم', icon: 'fa-circle-check', badge: 'bg-emerald-100 text-emerald-700' },
+    ];
+
+    const DEFAULT_STATE = {
+      pricingRules: {
+        baseFare: 600,
+        perRoom: 250,
+        perKm: 18,
+        perFloorNoLift: 120,
+        winchFee: 900,
+        packingFee: 500,
+        assemblyFee: 650,
+      },
+      fleet: [
+        { id: 'TR-1', plate: 'ط ر ق 4821', driver: 'أحمد حسن', capacity: '4 غرف', hasWinch: true, status: 'في مهمة' },
+        { id: 'TR-2', plate: 'ق هـ س 9012', driver: 'محمود سيد', capacity: '6 غرف', hasWinch: true, status: 'في مهمة' },
+        { id: 'TR-3', plate: 'ب ص ع 3340', driver: 'كريم عبدالله', capacity: '3 غرف', hasWinch: false, status: 'متاحة' },
+        { id: 'TR-4', plate: 'د ق م 7715', driver: 'يوسف إبراهيم', capacity: '5 غرف', hasWinch: true, status: 'متاحة' },
+      ],
+      orders: [
+        {
+          id: 'NQ-1001',
+          customerName: 'سارة علي محمود',
+          phone: '01024567891',
+          pickup: 'بورسعيد - حي الزهور - شارع 23 يوليو',
+          dropoff: 'بورسعيد - بورفؤاد - مساكن الجامعة',
+          date: '2026-12-27T10:30',
+          rooms: 3,
+          distance: 12,
+          pickupFloor: 3,
+          pickupLift: false,
+          dropoffFloor: 2,
+          dropoffLift: true,
+          addons: { winch: true, packing: true, assembly: false },
+          price: 2976,
+          status: 'On the Way',
+          vehicleId: 'TR-1',
+          notes: 'يوجد دولاب كبير ومرآة تحتاج تغليف إضافي.',
+          rating: null,
+          review: '',
+          beforePhoto: null,
+          afterPhoto: null,
+        },
+        {
+          id: 'NQ-1002',
+          customerName: 'محمد طارق الشاذلي',
+          phone: '01287654321',
+          pickup: 'القاهرة - مدينة نصر - عباس العقاد',
+          dropoff: 'القاهرة - التجمع الخامس - الحي الثالث',
+          date: '2026-12-27T13:00',
+          rooms: 4,
+          distance: 22,
+          pickupFloor: 5,
+          pickupLift: true,
+          dropoffFloor: 4,
+          dropoffLift: false,
+          addons: { winch: true, packing: true, assembly: true },
+          price: 4276,
+          status: 'Packing',
+          vehicleId: 'TR-2',
+          notes: 'العميل يطلب فك وتركيب غرفتين نوم وتكييف.',
+          rating: null,
+          review: '',
+          beforePhoto: null,
+          afterPhoto: null,
+        },
+        {
+          id: 'NQ-1003',
+          customerName: 'نورهان جمال',
+          phone: '01199887766',
+          pickup: 'المنصورة - شارع المشاية السفلية',
+          dropoff: 'المنصورة - حي الجامعة',
+          date: '2026-12-26T09:00',
+          rooms: 2,
+          distance: 8,
+          pickupFloor: 2,
+          pickupLift: true,
+          dropoffFloor: 1,
+          dropoffLift: true,
+          addons: { winch: false, packing: true, assembly: false },
+          price: 1494,
+          status: 'Delivered',
+          vehicleId: 'TR-3',
+          notes: 'نقل سريع بدون ونش.',
+          rating: 5,
+          review: 'خدمة ممتازة والفريق وصل في الموعد المحدد بدون أي خدش.',
+          beforePhoto: null,
+          afterPhoto: null,
+        },
+        {
+          id: 'NQ-1004',
+          customerName: 'خالد عبدالرحمن',
+          phone: '01511223344',
+          pickup: 'بورسعيد - حي المناخ',
+          dropoff: 'الإسماعيلية - حي الشيخ زايد',
+          date: '2026-12-28T08:00',
+          rooms: 3,
+          distance: 78,
+          pickupFloor: 4,
+          pickupLift: false,
+          dropoffFloor: 3,
+          dropoffLift: false,
+          addons: { winch: true, packing: false, assembly: true },
+          price: 4894,
+          status: 'Pending',
+          vehicleId: '',
+          notes: 'نقل بين محافظتين، يرجى التواصل قبل التحرك بساعة.',
+          rating: null,
+          review: '',
+          beforePhoto: null,
+          afterPhoto: null,
+        },
+      ],
+    };
+
+    let state = loadState();
+    let selectedRooms = 3;
+    let activeTrackId = 'NQ-1001';
+
+    // ---------- Persistence ----------
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      syncAllViews();
+      showToast('تمت إعادة ضبط البيانات التجريبية بنجاح.', 'info');
+    }
+
+    // ---------- Toast Notification ----------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        info: 'bg-navy text-white',
+        warning: 'bg-accent text-navy',
+        danger: 'bg-rose-600 text-white',
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        info: 'fa-circle-info',
+        warning: 'fa-triangle-exclamation',
+        danger: 'fa-circle-xmark',
+      };
+      const el = document.createElement('div');
+      el.className = `toast-enter px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-bold ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    // ---------- Navigation ----------
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-brand text-white shadow'
+          : 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-200 hover:bg-slate-800';
+      });
+
+      if (tabName === 'tracking') renderTracking();
+      if (tabName === 'admin') renderAdmin();
+      if (tabName === 'driver') renderDriver();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- Helpers ----------
+    function getStatusMeta(statusKey) {
+      return STATUS_STEPS.find(s => s.key === statusKey) || STATUS_STEPS[0];
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('en-US');
+    }
+
+    function getVehicle(vehicleId) {
+      return state.fleet.find(v => v.id === vehicleId) || null;
+    }
+
+    // ---------- Calculator Logic ----------
+    function renderRoomButtons() {
+      const container = document.getElementById('rooms-selector');
+      container.innerHTML = '';
+      for (let i = 1; i <= 6; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = i === selectedRooms;
+        btn.className = active
+          ? 'py-2.5 rounded-xl font-extrabold text-sm bg-brand text-white shadow-md transition'
+          : 'py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.textContent = i;
+        btn.onclick = () => {
+          selectedRooms = i;
+          renderRoomButtons();
+          calculatePrice();
+        };
+        container.appendChild(btn);
+      }
+      document.getElementById('calc-rooms-label').textContent = selectedRooms === 1 ? 'غرفة واحدة' : selectedRooms === 2 ? 'غرفتان' : `${selectedRooms} غرف`;
+    }
+
+    function calculatePrice() {
+      const r = state.pricingRules;
+      const pickupFloor = Math.max(0, parseInt(document.getElementById('calc-pickup-floor').value) || 0);
+      const dropoffFloor = Math.max(0, parseInt(document.getElementById('calc-dropoff-floor').value) || 0);
+      const pickupLift = document.getElementById('calc-pickup-lift').value === 'yes';
+      const dropoffLift = document.getElementById('calc-dropoff-lift').value === 'yes';
+      const distance = parseInt(document.getElementById('calc-distance').value) || 1;
+      const winch = document.getElementById('calc-winch').checked;
+      const packing = document.getElementById('calc-packing').checked;
+      const assembly = document.getElementById('calc-assembly').checked;
+
+      document.getElementById('calc-distance-label').textContent = `${distance} كم`;
+      document.getElementById('label-winch-fee').textContent = `+${formatMoney(r.winchFee)} ج.م`;
+      document.getElementById('label-packing-fee').textContent = `+${formatMoney(r.packingFee)} ج.م`;
+      document.getElementById('label-assembly-fee').textContent = `+${formatMoney(r.assemblyFee)} ج.م`;
+
+      const baseCost = r.baseFare + (selectedRooms - 1) * r.perRoom;
+      const distanceCost = distance * r.perKm;
+      const floorsCount = (pickupLift ? 0 : pickupFloor) + (dropoffLift ? 0 : dropoffFloor);
+      const floorsCost = floorsCount * r.perFloorNoLift;
+      const addonsCost = (winch ? r.winchFee : 0) + (packing ? r.packingFee : 0) + (assembly ? r.assemblyFee : 0);
+      const total = baseCost + distanceCost + floorsCost + addonsCost;
+
+      document.getElementById('bd-base').textContent = `${formatMoney(baseCost)} ج.م`;
+      document.getElementById('bd-distance').textContent = `${formatMoney(distanceCost)} ج.م`;
+      document.getElementById('bd-floors').textContent = `${formatMoney(floorsCost)} ج.م`;
+      document.getElementById('bd-addons').textContent = `${formatMoney(addonsCost)} ج.م`;
+      document.getElementById('bd-total').textContent = formatMoney(total);
+
+      return {
+        rooms: selectedRooms,
+        distance,
+        pickupFloor,
+        pickupLift,
+        dropoffFloor,
+        dropoffLift,
+        addons: { winch, packing, assembly },
+        total,
+      };
+    }
+
+    // Bind calculator inputs
+    ['calc-pickup-floor', 'calc-dropoff-floor', 'calc-pickup-lift', 'calc-dropoff-lift', 'calc-distance', 'calc-winch', 'calc-packing', 'calc-assembly']
+      .forEach(id => document.getElementById(id).addEventListener('input', calculatePrice));
+
+    // Booking submission
+    document.getElementById('booking-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const calc = calculatePrice();
+      const nextNum = state.orders.reduce((max, o) => {
+        const n = parseInt(o.id.replace('NQ-', ''), 10);
+        return isNaN(n) ? max : Math.max(max, n);
+      }, 1000) + 1;
+      const newId = `NQ-${nextNum}`;
+
+      const newOrder = {
+        id: newId,
+        customerName: document.getElementById('bk-name').value.trim(),
+        phone: document.getElementById('bk-phone').value.trim(),
+        pickup: document.getElementById('bk-pickup').value.trim(),
+        dropoff: document.getElementById('bk-dropoff').value.trim(),
+        date: document.getElementById('bk-date').value,
+        rooms: calc.rooms,
+        distance: calc.distance,
+        pickupFloor: calc.pickupFloor,
+        pickupLift: calc.pickupLift,
+        dropoffFloor: calc.dropoffFloor,
+        dropoffLift: calc.dropoffLift,
+        addons: calc.addons,
+        price: calc.total,
+        status: 'Pending',
+        vehicleId: '',
+        notes: document.getElementById('bk-notes').value.trim(),
+        rating: null,
+        review: '',
+        beforePhoto: null,
+        afterPhoto: null,
+      };
+
+      state.orders.unshift(newOrder);
+      saveState();
+      activeTrackId = newId;
+      this.reset();
+      showToast(`تم إنشاء الحجز بنجاح! رقم التتبع: ${newId}`, 'success');
+      switchTab('tracking');
+    });
+
+    // ---------- Tracking View ----------
+    document.getElementById('tracking-search-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const val = document.getElementById('tracking-input').value.trim().toUpperCase();
+      if (!val) return;
+      activeTrackId = val;
+      renderTracking();
+    });
+
+    function renderTracking() {
+      // Quick pills
+      const pillsEl = document.getElementById('quick-track-pills');
+      pillsEl.innerHTML = state.orders.slice(0, 6).map(o => {
+        const isCurrent = o.id === activeTrackId;
+        return `<button onclick="activeTrackId='${o.id}'; renderTracking();"
+          class="px-3 py-1 rounded-full text-xs font-bold border transition ${isCurrent ? 'bg-brand text-white border-brand' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+          ${o.id}
+        </button>`;
+      }).join('');
+
+      const order = state.orders.find(o => o.id.toUpperCase() === activeTrackId.toUpperCase());
+      const resEl = document.getElementById('tracking-result');
+      document.getElementById('tracking-input').value = activeTrackId;
+
+      if (!order) {
+        resEl.innerHTML = `
+          <div class="bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-2">
+            <i class="fa-solid fa-box-archive text-4xl text-slate-300"></i>
+            <h3 class="font-bold text-navy text-lg">لم يتم العثور على طلب بهذا الرقم</h3>
+            <p class="text-sm text-slate-500">تأكد من كتابة الرقم بشكل صحيح مثل NQ-1001.</p>
+          </div>`;
+        return;
+      }
+
+      const currentIdx = STATUS_STEPS.findIndex(s => s.key === order.status);
+      const vehicle = getVehicle(order.vehicleId);
+      const meta = getStatusMeta(order.status);
+
+      const stepperHtml = STATUS_STEPS.map((step, idx) => {
+        const done = idx <= currentIdx;
+        const current = idx === currentIdx;
+        return `
+          <div class="flex flex-col items-center text-center flex-1 relative">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-base font-bold transition shadow-sm
+              ${done ? (current ? 'bg-accent text-navy ring-4 ring-amber-100' : 'bg-brand text-white') : 'bg-slate-100 text-slate-400'}">
+              <i class="fa-solid ${step.icon}"></i>
+            </div>
+            <span class="mt-2 text-xs font-bold ${done ? 'text-navy' : 'text-slate-400'}">${step.label}</span>
+          </div>`;
+      }).join('');
+
+      const addonsList = [
+        order.addons.winch ? 'ونش هيدروليكي' : null,
+        order.addons.packing ? 'تغليف كامل' : null,
+        order.addons.assembly ? 'فك وتركيب' : null,
+      ].filter(Boolean);
+
+      resEl.innerHTML = `
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-8">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-2xl font-extrabold text-navy">${order.id}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${meta.badge}">${meta.label}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">العميل: <strong>${order.customerName}</strong> · الهاتف: ${order.phone}</p>
+            </div>
+            <div class="text-left">
+              <span class="text-xs text-slate-500 block">التكلفة الإجمالية</span>
+              <span class="text-2xl font-extrabold text-brand">${formatMoney(order.price)} <span class="text-xs text-slate-500">ج.م</span></span>
+            </div>
+          </div>
+
+          <!-- Visual Stepper -->
+          <div class="grid grid-cols-5 gap-2 py-2">
+            ${stepperHtml}
+          </div>
+
+          <!-- Details Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-50 rounded-2xl p-4 space-y-2 border border-slate-100">
+              <h4 class="font-bold text-sm text-navy"><i class="fa-solid fa-map-location-dot text-brand ml-1"></i> تفاصيل المسار</h4>
+              <p class="text-xs text-slate-600"><strong>من:</strong> ${order.pickup} (دور ${order.pickupFloor} - ${order.pickupLift ? 'بأسانسير' : 'بدون أسانسير'})</p>
+              <p class="text-xs text-slate-600"><strong>إلى:</strong> ${order.dropoff} (دور ${order.dropoffFloor} - ${order.dropoffLift ? 'بأسانسير' : 'بدون أسانسير'})</p>
+              <p class="text-xs text-slate-600"><strong>الغرف / المسافة:</strong> ${order.rooms} غرف · ${order.distance} كم</p>
+              <p class="text-xs text-slate-600"><strong>الخدمات الإضافية:</strong> ${addonsList.length ? addonsList.join('، ') : 'لا توجد'}</p>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-4 space-y-2 border border-slate-100">
+              <h4 class="font-bold text-sm text-navy"><i class="fa-solid fa-truck text-accent ml-1"></i> الشاحنة والسائق</h4>
+              ${vehicle ? `
+                <p class="text-xs text-slate-600"><strong>السائق:</strong> ${vehicle.driver}</p>
+                <p class="text-xs text-slate-600"><strong>رقم اللوحة:</strong> ${vehicle.plate}</p>
+                <p class="text-xs text-slate-600"><strong>السعة:</strong> ${vehicle.capacity} · ${vehicle.hasWinch ? 'مجهزة بونش هيدروليكي' : 'بدون ونش'}</p>
+              ` : `<p class="text-xs text-amber-700 bg-amber-50 p-2 rounded-xl font-semibold">لم يتم تعيين شاحنة بعد — جاري المراجعة من قِبل الإدارة.</p>`}
+              ${order.notes ? `<p class="text-xs text-slate-600 pt-1"><strong>ملاحظات:</strong> ${order.notes}</p>` : ''}
+            </div>
+          </div>
+
+          ${(order.beforePhoto || order.afterPhoto) ? `
+            <div class="space-y-2">
+              <h4 class="font-bold text-sm text-navy"><i class="fa-solid fa-camera text-brand ml-1"></i> صور توثيق حالة الأثاث</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${order.beforePhoto ? `<div class="border rounded-2xl overflow-hidden"><div class="bg-slate-100 px-3 py-1 text-xs font-bold">قبل النقل</div><img src="${order.beforePhoto}" class="w-full h-44 object-cover" /></div>` : ''}
+                ${order.afterPhoto ? `<div class="border rounded-2xl overflow-hidden"><div class="bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">بعد التسليم</div><img src="${order.afterPhoto}" class="w-full h-44 object-cover" /></div>` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Rating Section (only when Delivered) -->
+          ${order.status === 'Delivered' ? `
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
+              <h4 class="font-extrabold text-sm text-emerald-900 flex items-center gap-2">
+                <i class="fa-solid fa-star text-accent"></i>
+                تقييم الخدمة
+              </h4>
+              ${order.rating ? `
+                <div class="flex items-center gap-1 text-accent text-lg">
+                  ${'★'.repeat(order.rating)}<span class="text-slate-300">${'★'.repeat(5 - order.rating)}</span>
+                  <span class="text-xs font-bold text-emerald-800 mr-2">(${order.rating} من 5)</span>
+                </div>
+                <p class="text-sm text-slate-700">${order.review || 'شكراً لتقييمك!'}</p>
+              ` : `
+                <div class="flex items-center gap-2" id="star-picker">
+                  ${[1, 2, 3, 4, 5].map(n => `<button type="button" onclick="submitRating('${order.id}', ${n})" class="text-2xl text-slate-300 hover:text-accent transition" title="${n} نجوم">★</button>`).join('')}
+                </div>
+                <input id="rating-comment" type="text" placeholder="اكتب تعليقك عن الخدمة ثم اضغط على عدد النجوم..." class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              `}
+            </div>
+          ` : ''}
+        </div>`;
+    }
+
+    function submitRating(orderId, stars) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const comment = document.getElementById('rating-comment')?.value.trim() || '';
+      order.rating = stars;
+      order.review = comment;
+      saveState();
+      renderTracking();
+      showToast('شكراً لك! تم حفظ تقييمك بنجاح.', 'success');
+    }
+
+    // ---------- Admin Dashboard ----------
+    function renderAdmin() {
+      const total = state.orders.length;
+      const active = state.orders.filter(o => o.status !== 'Delivered').length;
+      const delivered = state.orders.filter(o => o.status === 'Delivered').length;
+      const revenue = state.orders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-active').textContent = active;
+      document.getElementById('kpi-delivered').textContent = delivered;
+      document.getElementById('kpi-revenue').textContent = formatMoney(revenue);
+
+      const filter = document.getElementById('admin-status-filter').value;
+      const filtered = filter === 'ALL' ? state.orders : state.orders.filter(o => o.status === filter);
+
+      const tbody = document.getElementById('admin-orders-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400 text-sm">لا توجد طلبات مطابقة للتصفية الحالية.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(o => {
+          const vehicleOptions = `<option value="">— غير معيّن —</option>` + state.fleet.map(v =>
+            `<option value="${v.id}" ${o.vehicleId === v.id ? 'selected' : ''}>${v.driver} (${v.plate})</option>`
+          ).join('');
+          const statusOptions = STATUS_STEPS.map(s =>
+            `<option value="${s.key}" ${o.status === s.key ? 'selected' : ''}>${s.label}</option>`
+          ).join('');
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="px-4 py-3 font-extrabold text-brand cursor-pointer" onclick="activeTrackId='${o.id}'; switchTab('tracking');">${o.id}</td>
+              <td class="px-4 py-3">
+                <div class="font-bold text-navy">${o.customerName}</div>
+                <div class="text-[11px] text-slate-500">${o.phone}</div>
+              </td>
+              <td class="px-4 py-3 text-xs text-slate-600 max-w-xs truncate" title="${o.pickup} ← ${o.dropoff}">
+                ${o.pickup} <i class="fa-solid fa-arrow-left mx-1 text-slate-400"></i> ${o.dropoff}
+              </td>
+              <td class="px-4 py-3 font-bold text-navy whitespace-nowrap">${formatMoney(o.price)} ج.م</td>
+              <td class="px-4 py-3">
+                <select onchange="assignVehicle('${o.id}', this.value)" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                  ${vehicleOptions}
+                </select>
+              </td>
+              <td class="px-4 py-3">
+                <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-bold">
+                  ${statusOptions}
+                </select>
+              </td>
+              <td class="px-4 py-3 text-center">
+                <button onclick="deleteOrder('${o.id}')" class="p-2 rounded-lg text-rose-600 hover:bg-rose-50 transition" title="حذف الطلب">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+      }
+
+      // Render Fleet Grid
+      const fleetEl = document.getElementById('admin-fleet-grid');
+      fleetEl.innerHTML = state.fleet.map(v => {
+        const isBusy = state.orders.some(o => o.vehicleId === v.id && o.status !== 'Delivered');
+        v.status = isBusy ? 'في مهمة' : 'متاحة';
+        return `
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-sm text-navy">${v.plate}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isBusy ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700'}">${v.status}</span>
+            </div>
+            <p class="text-xs text-slate-600"><i class="fa-solid fa-user text-slate-400 ml-1"></i> السائق: <strong>${v.driver}</strong></p>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+              <span>السعة: ${v.capacity}</span>
+              <span class="${v.hasWinch ? 'text-brand font-bold' : ''}">${v.hasWinch ? 'ونش هيدروليكي ✓' : 'بدون ونش'}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Populate Pricing Rules inputs
+      const r = state.pricingRules;
+      document.getElementById('rule-base').value = r.baseFare;
+      document.getElementById('rule-room').value = r.perRoom;
+      document.getElementById('rule-km').value = r.perKm;
+      document.getElementById('rule-floor').value = r.perFloorNoLift;
+      document.getElementById('rule-winch').value = r.winchFee;
+    }
+
+    function assignVehicle(orderId, vehicleId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.vehicleId = vehicleId;
+      if (vehicleId && order.status === 'Pending') {
+        order.status = 'Assigned';
+      }
+      saveState();
+      renderAdmin();
+      showToast(`تم تحديث الشاحنة للطلب ${orderId}.`, 'info');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      saveState();
+      syncAllViews();
+      showToast(`تم تحديث حالة الطلب ${orderId} إلى "${getStatusMeta(newStatus).label}".`, 'success');
+    }
+
+    function deleteOrder(orderId) {
+      state.orders = state.orders.filter(o => o.id !== orderId);
+      saveState();
+      syncAllViews();
+      showToast(`تم حذف الطلب ${orderId}.`, 'danger');
+    }
+
+    document.getElementById('pricing-rules-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.pricingRules.baseFare = Number(document.getElementById('rule-base').value) || 600;
+      state.pricingRules.perRoom = Number(document.getElementById('rule-room').value) || 250;
+      state.pricingRules.perKm = Number(document.getElementById('rule-km').value) || 18;
+      state.pricingRules.perFloorNoLift = Number(document.getElementById('rule-floor').value) || 120;
+      state.pricingRules.winchFee = Number(document.getElementById('rule-winch').value) || 900;
+      saveState();
+      calculatePrice();
+      showToast('تم حفظ قواعد التسعير الجديدة وتطبيقها على الحاسبة فوراً!', 'success');
+    });
+
+    // ---------- Driver View ----------
+    function renderDriver() {
+      const assigned = state.orders.filter(o => o.vehicleId);
+      document.getElementById('driver-tasks-count').textContent = assigned.length;
+      const container = document.getElementById('driver-tasks-container');
+
+      if (!assigned.length) {
+        container.innerHTML = `<div class="md:col-span-2 bg-white rounded-3xl border border-slate-200 p-10 text-center text-slate-400">لا توجد مهام مسندة لسائقين حالياً. قم بتعيين شاحنة من لوحة الإدارة.</div>`;
+        return;
+      }
+
+      container.innerHTML = assigned.map(o => {
+        const vehicle = getVehicle(o.vehicleId);
+        const meta = getStatusMeta(o.status);
+        return `
+          <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-lg text-navy">${o.id}</span>
+                  <span class="mr-2 px-2.5 py-0.5 rounded-full text-xs font-bold ${meta.badge}">${meta.label}</span>
+                </div>
+                <span class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">${vehicle ? vehicle.driver : ''}</span>
+              </div>
+
+              <div class="text-xs text-slate-600 space-y-1.5 bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                <p><strong>العميل:</strong> ${o.customerName} (${o.phone})</p>
+                <p><strong>الاستلام:</strong> ${o.pickup}</p>
+                <p><strong>التسليم:</strong> ${o.dropoff}</p>
+                <p><strong>التفاصيل:</strong> ${o.rooms} غرف · ${o.addons.winch ? 'مطلوب ونش' : 'بدون ونش'}</p>
+              </div>
+
+              <!-- Quick Status Progression Buttons -->
+              <div class="flex flex-wrap gap-2">
+                <button onclick="updateOrderStatus('${o.id}', 'Packing')"
+                  class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition ${o.status === 'Packing' ? 'bg-amber-500 text-navy shadow' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">
+                  <i class="fa-solid fa-box-open ml-1"></i> بدء التغليف
+                </button>
+                <button onclick="updateOrderStatus('${o.id}', 'On the Way')"
+                  class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition ${o.status === 'On the Way' ? 'bg-indigo-600 text-white shadow' : 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100'}">
+                  <i class="fa-solid fa-route ml-1"></i> الانطلاق
+                </button>
+                <button onclick="updateOrderStatus('${o.id}', 'Delivered')"
+                  class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition ${o.status === 'Delivered' ? 'bg-emerald-600 text-white shadow' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">
+                  <i class="fa-solid fa-check ml-1"></i> تأكيد التسليم
+                </button>
+              </div>
+
+              <!-- Photo Upload Documentation -->
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                <label class="cursor-pointer border border-dashed border-slate-300 rounded-xl p-2.5 text-center hover:border-brand transition">
+                  <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, '${o.id}', 'beforePhoto')" />
+                  ${o.beforePhoto
+                    ? `<img src="${o.beforePhoto}" class="w-full h-20 object-cover rounded-lg mb-1" /><span class="text-[11px] font-bold text-emerald-600">تم رفع صورة قبل النقل</span>`
+                    : `<i class="fa-solid fa-camera text-slate-400 text-lg block mb-1"></i><span class="text-[11px] font-bold text-slate-600">إرفاق صورة قبل النقل</span>`}
+                </label>
+                <label class="cursor-pointer border border-dashed border-slate-300 rounded-xl p-2.5 text-center hover:border-emerald-500 transition">
+                  <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, '${o.id}', 'afterPhoto')" />
+                  ${o.afterPhoto
+                    ? `<img src="${o.afterPhoto}" class="w-full h-20 object-cover rounded-lg mb-1" /><span class="text-[11px] font-bold text-emerald-600">تم رفع صورة بعد التسليم</span>`
+                    : `<i class="fa-solid fa-images text-slate-400 text-lg block mb-1"></i><span class="text-[11px] font-bold text-slate-600">إرفاق صورة بعد التسليم</span>`}
+                </label>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function handlePhotoUpload(event, orderId, field) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const order = state.orders.find(o => o.id === orderId);
+        if (!order) return;
+        order[field] = e.target.result;
+        saveState();
+        renderDriver();
+        showToast('تم إرفاق صورة التوثيق بالطلب بنجاح.', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ---------- Initial Bootstrap ----------
+    function syncAllViews() {
+      calculatePrice();
+      renderTracking();
+      renderAdmin();
+      renderDriver();
+    }
+
+    // Set default datetime for booking form
+    const defaultDate = new Date();
+    defaultDate.setDate(defaultDate.getDate() + 1);
+    defaultDate.setHours(10, 0, 0, 0);
+    document.getElementById('bk-date').value = defaultDate.toISOString().slice(0, 16);
+
+    renderRoomButtons();
+    syncAllViews();
+  </script>
+</body>
+</html>
